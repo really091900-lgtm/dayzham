@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${site.name} — DayZ сервера`, template: `%s | ${site.name}` },
     description: site.description,
     openGraph: { title: site.name, description: site.description, type: "website" },
-    icons: { icon: "/favicon.svg" },
+    icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.svg` },
   };
 }
 
