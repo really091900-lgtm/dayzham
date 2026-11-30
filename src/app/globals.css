@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply scroll-smooth bg-ink-950; }
+  body { @apply bg-ink-950 font-body text-bone-100 antialiased; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60;
+    background-image: url("/noise.svg"); opacity: .6; mix-blend-mode: overlay;
+  }
+  ::selection { @apply bg-blood-500 text-bone-100; }
+}
+@layer components {
+  .container { @apply mx-auto w-full max-w-6xl px-5; }
+}

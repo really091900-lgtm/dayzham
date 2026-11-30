@@ -1,0 +1,10 @@
+[
+  { "id": "vip-30", "name": "VIP", "price": 299, "currency": "RUB", "period": "30 дней", "category": "privileges", "perks": ["Приоритетный вход в очередь", "Цветной ник в чате", "Стартовый набор при спавне", "+10% к продаже у трейдеров"] },
+  { "id": "premium-30", "name": "PREMIUM", "price": 599, "currency": "RUB", "period": "30 дней", "category": "privileges", "featured": true, "perks": ["Всё из VIP", "Второй слот базы", "Телепорт на базу раз в час", "+25% к продаже у трейдеров", "Уникальная одежда"] },
+  { "id": "legend-30", "name": "LEGEND", "price": 1199, "currency": "RUB", "period": "30 дней", "category": "privileges", "perks": ["Всё из PREMIUM", "Личный транспорт при спавне", "Доступ к закрытым ивентам", "Роль в Discord"] },
+  { "id": "coins-500", "name": "500 монет", "price": 149, "currency": "RUB", "period": "разово", "category": "currency", "perks": ["Игровая валюта для трейдеров"] },
+  { "id": "coins-2000", "name": "2 000 монет", "price": 499, "currency": "RUB", "period": "разово", "category": "currency", "featured": true, "perks": ["Игровая валюта для трейдеров", "+15% бонус"] },
+  { "id": "coins-5000", "name": "5 000 монет", "price": 999, "currency": "RUB", "period": "разово", "category": "currency", "perks": ["Игровая валюта для трейдеров", "+30% бонус"] },
+  { "id": "unban", "name": "Разбан", "price": 990, "currency": "RUB", "period": "разово", "category": "other", "perks": ["Снятие временного бана (кроме читов)"] },
+  { "id": "base-kit", "name": "Набор строителя", "price": 349, "currency": "RUB", "period": "разово", "category": "other", "perks": ["Инструменты, гвозди, доски", "Кодовый замок"] }
+]

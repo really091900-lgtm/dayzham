@@ -1,0 +1,5 @@
+[
+  { "id": "main", "name": "DAYZHAM #1 | Chernarus | PvP", "map": "Chernarus", "ip": "127.0.0.1", "port": 2302, "mode": "PvP · Рейды · Трейдеры", "battlemetricsId": "", "maxPlayers": 100 },
+  { "id": "deer", "name": "DAYZHAM #2 | Deer Isle | PvE", "map": "Deer Isle", "ip": "127.0.0.1", "port": 2402, "mode": "PvE · Квесты · Базы", "battlemetricsId": "", "maxPlayers": 80 },
+  { "id": "livonia", "name": "DAYZHAM #3 | Livonia | Hardcore", "map": "Livonia", "ip": "127.0.0.1", "port": 2502, "mode": "Hardcore · Без трейдеров", "battlemetricsId": "", "maxPlayers": 60 }
+]
