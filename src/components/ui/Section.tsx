@@ -1,20 +1,42 @@
-export function SectionTitle({ kicker, title, children }: { kicker?: string; title: string; children?: React.ReactNode }) {
+import { contours } from "@/lib/scene";
+
+export function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-10 max-w-2xl">
-      {kicker && <p className="mb-2 font-display text-sm uppercase tracking-[.3em] text-moss-400">{kicker}</p>}
-      <h2 className="font-display text-4xl uppercase leading-none text-bone-100 md:text-5xl">{title}</h2>
-      {children && <p className="mt-4 text-bone-500">{children}</p>}
+    <p className="hud mb-4 flex items-center gap-3 text-flare-400">
+      <span className="h-px w-8 bg-flare-500" />
+      {children}
+    </p>
+  );
+}
+
+export function SectionTitle({ kicker, title, children, aside }: { kicker?: string; title: string; children?: React.ReactNode; aside?: React.ReactNode }) {
+  return (
+    <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+      <div className="max-w-2xl">
+        {kicker && <Kicker>{kicker}</Kicker>}
+        <h2 className="text-balance font-display text-3xl font-bold uppercase leading-[1.05] text-ice-50 md:text-5xl">{title}</h2>
+        {children && <p className="mt-5 max-w-xl text-ice-500">{children}</p>}
+      </div>
+      {aside}
     </div>
   );
 }
 
+const lines = contours(1100, 120, 14, 38, 3);
+
 export function PageHeader({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode }) {
   return (
-    <section className="relative border-b border-ink-700 bg-ink-900/60 pb-12 pt-32">
-      <div className="container">
-        <p className="mb-2 font-display text-sm uppercase tracking-[.3em] text-moss-400">{kicker}</p>
-        <h1 className="font-display text-5xl uppercase text-bone-100 md:text-6xl">{title}</h1>
-        {children && <p className="mt-4 max-w-2xl text-bone-500">{children}</p>}
+    <section className="grid-bg relative overflow-hidden border-b border-night-700 pb-16 pt-36 md:pb-24 md:pt-44">
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1400 420" preserveAspectRatio="xMidYMid slice" aria-hidden>
+        {lines.map((d, i) => (
+          <path key={i} d={d} fill="none" stroke={i === 5 ? "#ff5a1f" : "#b4c3d0"} strokeOpacity={i === 5 ? 0.5 : 0.09} strokeWidth="1" />
+        ))}
+      </svg>
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night-950 to-transparent" />
+      <div className="container relative">
+        <Kicker>{kicker}</Kicker>
+        <h1 className="animate-rise font-display text-5xl font-black uppercase leading-none text-ice-50 md:text-8xl">{title}</h1>
+        {children && <p className="mt-6 max-w-xl text-lg text-ice-300">{children}</p>}
       </div>
     </section>
   );

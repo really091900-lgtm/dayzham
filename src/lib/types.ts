@@ -4,6 +4,7 @@ export type Site = {
   tagline: string;
   description: string;
   stats: { label: string; value: string }[];
+  ticker: string[];
   features: Feature[];
 };
 export type Server = {
@@ -19,13 +20,3 @@ export type Server = {
 export type NewsItem = { slug: string; title: string; date: string; tag: string; excerpt: string; body: string };
 export type RuleSection = { section: string; items: string[] };
 export type FaqItem = { q: string; a: string };
-export type StorePackage = {
-  id: string;
-  name: string;
-  price: number;
-  currency: string;
-  period: string;
-  category: "privileges" | "currency" | "other";
-  featured?: boolean;
-  perks: string[];
-};

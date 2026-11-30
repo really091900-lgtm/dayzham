@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import { AuthProvider } from "@/lib/auth";
 import Home from "@/app/page";
 import Servers from "@/app/servers/page";
-import Store from "@/app/store/page";
 import News from "@/app/news/page";
 import NewsItem from "@/app/news/[slug]/page";
 import Rules from "@/app/rules/page";
@@ -14,7 +13,7 @@ import NotFound from "@/app/not-found";
 import { currentPath } from "./router";
 
 const routes: Record<string, () => Promise<React.ReactNode>> = {
-  "/": Home, "/servers/": Servers, "/store/": Store, "/news/": News, "/rules/": Rules, "/faq/": Faq,
+  "/": Home, "/servers/": Servers, "/news/": News, "/rules/": Rules, "/faq/": Faq,
 };
 
 async function resolve(path: string): Promise<React.ReactNode> {

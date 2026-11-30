@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getNews, getNewsItem } from "@/lib/cms";
 import { fmtDate } from "@/components/NewsCard";
+import { Icon } from "@/components/Icon";
 
 export const dynamicParams = false;
 
@@ -21,17 +22,22 @@ export default async function NewsItemPage({ params }: Props) {
   const item = await getNewsItem((await params).slug);
   if (!item) notFound();
   return (
-    <article className="container max-w-3xl pb-16 pt-32">
-      <Link href="/news/" className="text-sm text-bone-500 hover:text-moss-400">← Все новости</Link>
-      <div className="mb-4 mt-8 flex items-center gap-3 text-xs uppercase tracking-widest">
-        <span className="bg-moss-600/30 px-2 py-0.5 text-moss-400">{item.tag}</span>
-        <time className="text-bone-500">{fmtDate(item.date)}</time>
-      </div>
-      <h1 className="font-display text-5xl uppercase leading-none">{item.title}</h1>
-      <div className="mt-8 space-y-4 text-lg leading-relaxed text-bone-300">
-        {item.body.split("\n\n").map((p, i) => (
-          <p key={i} className="whitespace-pre-line">{p}</p>
-        ))}
+    <article className="grid-bg border-b border-night-700 pb-20 pt-36">
+      <div className="container max-w-3xl">
+        <Link href="/news/" className="hud inline-flex items-center gap-2 hover:text-flare-400">
+          <Icon name="arrow" className="h-4 w-4 rotate-180" /> Все новости
+        </Link>
+        <div className="hud mt-10 flex items-center gap-4">
+          <span className="text-flare-400">{item.tag}</span>
+          <time>{fmtDate(item.date)}</time>
+        </div>
+        <h1 className="mt-5 text-balance font-display text-4xl font-black uppercase leading-[1.05] text-ice-50 md:text-6xl">{item.title}</h1>
+        <p className="mt-6 border-l-2 border-flare-500 pl-5 text-xl text-ice-300">{item.excerpt}</p>
+        <div className="mt-10 space-y-5 text-lg leading-relaxed text-ice-300">
+          {item.body.split("\n\n").map((p, i) => (
+            <p key={i} className="whitespace-pre-line">{p}</p>
+          ))}
+        </div>
       </div>
     </article>
   );

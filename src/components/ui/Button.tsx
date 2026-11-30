@@ -4,13 +4,13 @@ import { forwardRef } from "react";
 
 type Variant = "primary" | "ghost" | "outline";
 const styles: Record<Variant, string> = {
-  primary: "bg-blood-500 text-bone-100 hover:bg-blood-400 shadow-[0_0_30px_-8px_rgba(196,56,31,.8)]",
-  outline: "border border-bone-500/40 text-bone-100 hover:border-moss-400 hover:text-moss-400",
-  ghost: "text-bone-300 hover:text-bone-100 hover:bg-ink-700",
+  primary: "cut-sm bg-flare-500 text-night-950 hover:bg-flare-400 shadow-[0_0_40px_-10px_rgba(255,90,31,.9)]",
+  outline: "cut-sm bg-ice-100/[.04] text-ice-100 ring-1 ring-inset ring-ice-100/20 hover:ring-flare-500 hover:text-flare-400",
+  ghost: "text-ice-300 hover:text-flare-400",
 };
 export const buttonClass = (variant: Variant = "primary", className?: string) =>
   clsx(
-    "inline-flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 font-display text-sm uppercase tracking-wider transition-colors disabled:opacity-50 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-moss-400",
+    "group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 font-display text-[12px] font-semibold uppercase tracking-[.12em] transition-all disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare-500",
     styles[variant],
     className,
   );

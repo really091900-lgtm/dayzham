@@ -6,35 +6,32 @@ import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
-import { Button } from "./ui/Button";
+import { Logo } from "./Logo";
+import { LinkButton } from "./ui/Button";
 import { useAuth } from "@/lib/auth";
 import { nav } from "@/lib/nav";
 
-
-function UserMenu() {
+function UserMenu({ full }: { full?: boolean }) {
   const { user, loading, login, logout } = useAuth();
-  if (loading) return <div className="h-10 w-28 animate-pulse rounded-sm bg-ink-700" />;
+  if (loading) return <div className="h-11 w-11 animate-pulse bg-night-700" />;
   if (!user)
     return (
-      <Button onClick={login} variant="outline" className="px-4">
-        <Icon name="user" className="h-4 w-4" /> Войти через Steam
-      </Button>
+      <button onClick={login} className={clsx("flex h-11 items-center justify-center gap-2 text-ice-300 ring-1 ring-inset ring-ice-100/15 transition-colors hover:text-flare-400 hover:ring-flare-500", full ? "w-full px-4" : "w-11")} aria-label="Войти через Steam" title="Войти через Steam">
+        <Icon name="user" className="h-[18px] w-[18px]" />
+        {full && <span className="font-display text-xs uppercase tracking-wider">Войти через Steam</span>}
+      </button>
     );
   return (
     <Dropdown.Root>
-      <Dropdown.Trigger className="flex items-center gap-2 rounded-sm border border-ink-600 px-3 py-1.5 text-sm hover:border-moss-500 focus:outline-none">
-        {user.avatar ? <img src={user.avatar} alt="" className="h-7 w-7 rounded-sm" /> : <Icon name="user" />}
-        <span className="max-w-[120px] truncate">{user.name}</span>
-        <Icon name="chevron" className="h-4 w-4" />
+      <Dropdown.Trigger className="flex h-11 items-center gap-2 px-2 ring-1 ring-inset ring-ice-100/15 hover:ring-flare-500 focus:outline-none">
+        {user.avatar ? <img src={user.avatar} alt="" className="h-7 w-7" /> : <Icon name="user" />}
+        <span className="max-w-[110px] truncate text-sm">{user.name}</span>
       </Dropdown.Trigger>
       <Dropdown.Portal>
-        <Dropdown.Content align="end" sideOffset={8} className="z-50 min-w-[200px] rounded-sm border border-ink-600 bg-ink-800 p-1 text-sm shadow-xl">
-          <Dropdown.Label className="px-3 py-2 text-xs text-bone-500">Steam ID: {user.steamId}</Dropdown.Label>
-          <Dropdown.Separator className="my-1 h-px bg-ink-600" />
-          <Dropdown.Item asChild className="block cursor-pointer rounded-sm px-3 py-2 outline-none data-[highlighted]:bg-ink-700">
-            <Link href="/store/">Магазин</Link>
-          </Dropdown.Item>
-          <Dropdown.Item onSelect={logout} className="cursor-pointer rounded-sm px-3 py-2 text-blood-400 outline-none data-[highlighted]:bg-ink-700">
+        <Dropdown.Content align="end" sideOffset={8} className="panel z-50 min-w-[220px] p-1 text-sm shadow-2xl">
+          <Dropdown.Label className="hud px-3 py-2">Steam ID {user.steamId}</Dropdown.Label>
+          <Dropdown.Separator className="my-1 h-px bg-night-600" />
+          <Dropdown.Item onSelect={logout} className="cursor-pointer px-3 py-2 text-flare-400 outline-none data-[highlighted]:bg-night-700">
             Выйти
           </Dropdown.Item>
         </Dropdown.Content>
@@ -48,50 +45,58 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => setOpen(false), [pathname]);
-
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className={clsx("fixed inset-x-0 top-0 z-40 transition-colors", scrolled ? "border-b border-ink-700 bg-ink-950/90 backdrop-blur" : "bg-transparent")}>
-      <div className="container flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="font-display text-2xl tracking-wider text-bone-100">
-          DAYZ<span className="text-blood-500">HAM</span>
-        </Link>
-        <nav className="hidden items-center gap-1 lg:flex">
+    <header className={clsx("fixed inset-x-0 top-0 z-40 transition-all duration-300", scrolled ? "bg-night-950/80 py-3 backdrop-blur-xl" : "py-6")}>
+      <div className={clsx("pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-flare-500/40 to-transparent transition-opacity", scrolled ? "opacity-100" : "opacity-0")} />
+      <div className="container flex items-center justify-between gap-6">
+        <Link href="/" aria-label="DAYZHAM — на главную"><Logo /></Link>
+
+        <nav className="hidden items-center lg:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className={clsx("px-3 py-2 font-display text-sm uppercase tracking-wider transition-colors", isActive(n.href) ? "text-moss-400" : "text-bone-300 hover:text-bone-100")}>
+            <Link key={n.href} href={n.href} className={clsx("relative px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[.16em] transition-colors", isActive(n.href) ? "text-ice-50" : "text-ice-500 hover:text-ice-100")}>
+              {isActive(n.href) && <span className="absolute left-1/2 top-full h-1 w-1 -translate-x-1/2 bg-flare-500" />}
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden lg:block">
+
+        <div className="hidden items-center gap-3 lg:flex">
           <UserMenu />
+          <LinkButton href="/servers/" className="py-3">Играть</LinkButton>
         </div>
 
         <Dialog.Root open={open} onOpenChange={setOpen}>
-          <Dialog.Trigger className="p-2 text-bone-100 lg:hidden" aria-label="Меню">
-            <Icon name="menu" className="h-6 w-6" />
+          <Dialog.Trigger className="flex h-11 w-11 items-center justify-center text-ice-100 ring-1 ring-inset ring-ice-100/15 lg:hidden" aria-label="Открыть меню">
+            <Icon name="menu" className="h-5 w-5" />
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70" />
-            <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-72 flex-col gap-2 border-l border-ink-700 bg-ink-900 p-6">
-              <div className="mb-6 flex items-center justify-between">
-                <Dialog.Title className="font-display text-xl">Меню</Dialog.Title>
-                <Dialog.Close aria-label="Закрыть"><Icon name="x" /></Dialog.Close>
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-night-950/80 backdrop-blur-sm" />
+            <Dialog.Content className="grid-bg fixed inset-0 z-50 flex flex-col bg-night-950 p-6">
+              <div className="flex items-center justify-between">
+                <Logo />
+                <Dialog.Close className="flex h-11 w-11 items-center justify-center ring-1 ring-inset ring-ice-100/15" aria-label="Закрыть"><Icon name="x" /></Dialog.Close>
               </div>
+              <Dialog.Title className="sr-only">Меню</Dialog.Title>
               <Dialog.Description className="sr-only">Навигация по сайту</Dialog.Description>
-              {nav.map((n) => (
-                <Link key={n.href} href={n.href} className={clsx("py-2 font-display text-lg uppercase", isActive(n.href) ? "text-moss-400" : "text-bone-300")}>
-                  {n.label}
-                </Link>
-              ))}
-              <div className="mt-auto"><UserMenu /></div>
+              <nav className="mt-12 flex flex-col">
+                {nav.map((n, i) => (
+                  <Link key={n.href} href={n.href} className={clsx("flex items-baseline gap-4 border-b border-night-700 py-4 font-display text-3xl font-bold uppercase", isActive(n.href) ? "text-flare-500" : "text-ice-100")}>
+                    <span className="hud">{String(i + 1).padStart(2, "0")}</span>{n.label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="mt-auto grid gap-3">
+                <UserMenu full />
+                <LinkButton href="/servers/">Играть</LinkButton>
+              </div>
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
