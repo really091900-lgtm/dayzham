@@ -15,8 +15,8 @@ import serversLocal from "../../content/servers.json";
 import newsLocal from "../../content/news.json";
 import rulesLocal from "../../content/rules.json";
 import faqLocal from "../../content/faq.json";
-import mapLocal from "../../content/map.json";
-import type { MapLocation, FaqItem, NewsItem, RuleSection, Server, Site } from "./types";
+import pointsLocal from "../../content/server-points.json";
+import type { ServerPoint, FaqItem, NewsItem, RuleSection, Server, Site } from "./types";
 
 const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL;
 const CMS_TOKEN = process.env.CMS_TOKEN;
@@ -39,7 +39,7 @@ async function fromCms<T>(collection: string, fallback: T): Promise<T> {
 export const getSite = () => fromCms<Site>("site", siteLocal as Site);
 export const getServers = () => fromCms<Server[]>("servers", serversLocal as Server[]);
 export const getRules = () => fromCms<RuleSection[]>("rules", rulesLocal as RuleSection[]);
-export const getMapLocations = () => fromCms<MapLocation[]>("map-locations", mapLocal as MapLocation[]);
+export const getServerPoints = () => fromCms<ServerPoint[]>("server-points", pointsLocal as ServerPoint[]);
 export const getFaq = () => fromCms<FaqItem[]>("faq", faqLocal as FaqItem[]);
 export async function getNews() {
   const news = await fromCms<NewsItem[]>("news", newsLocal as NewsItem[]);

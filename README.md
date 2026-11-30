@@ -10,7 +10,11 @@ npm run build      # статический сайт в ./out
 ```
 
 ## Страницы
-`/` главная · `/servers` мониторинг и подключение · `/store` магазин · `/news` + `/news/[slug]` · `/rules` · `/faq`
+`/` главная · `/servers` сервер · `/map` карта · `/aim` тренировка · `/news` + `/news/[slug]` · `/rules` · `/faq`
+
+**Карта** (`/map`) — встроенная интерактивная карта [XAM DayZ Map](https://dayz.xam.nu) с указанием источника.
+Точки сервера (трейдеры, сейф-зоны, ивенты) — в `content/server-points.json` в игровых координатах X/Z;
+по клику карта открывается на точке через ссылку `https://dayz.xam.nu/chernarusplus#location=X;Z;5`.
 
 ## Контент (Headless CMS)
 - Без настройки контент берётся из `content/*.json`: редактируйте сервера, новости, правила, FAQ, товары.
@@ -22,11 +26,11 @@ npm run build      # статический сайт в ./out
 | Что | Переменная | Контракт |
 |---|---|---|
 | Онлайн серверов | `battlemetricsId` в `servers.json` | публичный API BattleMetrics, запрос из браузера |
-| Авторизация (Steam) | `NEXT_PUBLIC_AUTH_API_URL` | `GET /login?redirect=`, `GET /me` → `{steamId,name,avatar}`, `POST /logout` |
-| Платежи | `NEXT_PUBLIC_PAYMENTS_API_URL` | `POST /checkout {packageId, steamId}` → `{url}` |
+| Авторизация (Discord) | `NEXT_PUBLIC_AUTH_API_URL` | `GET /login?redirect=`, `GET /me` → `{id,name,avatar}`, `POST /logout` |
+| Лаунчер | `NEXT_PUBLIC_LAUNCHER_URL` | ссылка на скачивание лаунчера |
 
 Auth API должен ставить cookie `HttpOnly; Secure; SameSite=None` и отдавать CORS с `Access-Control-Allow-Credentials: true`
-для домена сайта. Выдачу покупок делайте на бэкенде по вебхуку платёжки (Tebex / ЮKassa / Stripe), а не по редиректу с клиента.
+для домена сайта.
 
 ## Деплой на Cloudflare Pages
 1. Залейте репозиторий на GitHub → Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git.

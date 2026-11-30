@@ -19,6 +19,7 @@ const r = await build({
     "process.env.NEXT_PUBLIC_AUTH_API_URL": '""', "process.env.NEXT_PUBLIC_PAYMENTS_API_URL": '""',
     "process.env.NEXT_PUBLIC_DISCORD_URL": '"https://discord.gg/"',
     "process.env.NEXT_PUBLIC_LAUNCHER_URL": "\"\"",
+    "process.env.NEXT_PUBLIC_PREVIEW": "\"1\"",
   },
   loader: { ".json": "json" },
 });
