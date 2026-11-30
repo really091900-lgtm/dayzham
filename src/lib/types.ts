@@ -20,3 +20,5 @@ export type Server = {
 export type NewsItem = { slug: string; title: string; date: string; tag: string; excerpt: string; body: string };
 export type RuleSection = { section: string; items: string[] };
 export type FaqItem = { q: string; a: string };
+export type MapLocationType = "city" | "town" | "village" | "airfield" | "military" | "trader" | "safezone";
+export type MapLocation = { id: string; name: string; type: MapLocationType; x: number; y: number; note: string; loot?: string };

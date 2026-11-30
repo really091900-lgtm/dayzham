@@ -8,6 +8,7 @@ import { Kicker, SectionTitle } from "@/components/ui/Section";
 import { ServerList } from "@/components/ServerList";
 import { NewsCard } from "@/components/NewsCard";
 import clsx from "clsx";
+import Link from "next/link";
 
 const steps = [
   { t: "Установи DayZ", d: "Купи и установи DayZ в Steam, запусти DayZ Launcher." },
@@ -72,6 +73,30 @@ export default async function Home() {
         <SectionTitle kicker="Мониторинг" title="Выбери свою карту"
           aside={<LinkButton href="/servers/" variant="ghost" className="px-0">Все сервера <Icon name="arrow" className="h-4 w-4" /></LinkButton>} />
         <ServerList servers={servers} />
+      </section>
+
+
+      {/* ИНСТРУМЕНТЫ */}
+      <section className="container pt-28">
+        <SectionTitle kicker="Арсенал выжившего" title="Подготовься к вылазке" />
+        <div className="grid gap-4 md:grid-cols-2">
+          {[
+            { href: "/map/", k: "Разведка", t: "Интерактивная карта", d: "Города, аэродромы, военные базы и наши торговые зоны. Линейка расстояний и свои метки.", icon: "pin" },
+            { href: "/aim/", k: "Полигон", t: "Aim-тренировка", d: "Флик, трекинг и тест реакции. Разомни руку и побей свой рекорд.", icon: "crosshair" },
+          ].map((c) => (
+            <Link key={c.href} href={c.href} className="panel brackets group relative overflow-hidden p-8 transition-colors hover:border-flare-500/60 md:p-10">
+              <div className="pointer-events-none absolute -bottom-16 -right-16 text-night-700 transition-colors group-hover:text-flare-500/20">
+                <Icon name={c.icon} className="h-64 w-64" />
+              </div>
+              <p className="hud relative text-flare-400">{c.k}</p>
+              <h3 className="relative mt-4 font-display text-2xl font-bold uppercase text-ice-50 md:text-3xl">{c.t}</h3>
+              <p className="relative mt-3 max-w-sm text-ice-500">{c.d}</p>
+              <span className="hud relative mt-10 flex items-center gap-2 text-ice-300 group-hover:text-flare-400">
+                Открыть <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* НОВОСТИ */}

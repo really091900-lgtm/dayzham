@@ -59,22 +59,22 @@ export function Header() {
       <div className="container flex items-center justify-between gap-6">
         <Link href="/" aria-label="DAYZHAM — на главную"><Logo /></Link>
 
-        <nav className="hidden items-center lg:flex">
+        <nav className="hidden items-center xl:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className={clsx("relative px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[.16em] transition-colors", isActive(n.href) ? "text-ice-50" : "text-ice-500 hover:text-ice-100")}>
+            <Link key={n.href} href={n.href} className={clsx("relative px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[.16em] transition-colors", isActive(n.href) ? "text-ice-50" : "text-ice-500 hover:text-ice-100")}>
               {isActive(n.href) && <span className="absolute left-1/2 top-full h-1 w-1 -translate-x-1/2 bg-flare-500" />}
               {n.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <UserMenu />
           <LinkButton href="/servers/" className="py-3">Играть</LinkButton>
         </div>
 
         <Dialog.Root open={open} onOpenChange={setOpen}>
-          <Dialog.Trigger className="flex h-11 w-11 items-center justify-center text-ice-100 ring-1 ring-inset ring-ice-100/15 lg:hidden" aria-label="Открыть меню">
+          <Dialog.Trigger className="flex h-11 w-11 items-center justify-center text-ice-100 ring-1 ring-inset ring-ice-100/15 xl:hidden" aria-label="Открыть меню">
             <Icon name="menu" className="h-5 w-5" />
           </Dialog.Trigger>
           <Dialog.Portal>

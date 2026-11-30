@@ -9,11 +9,13 @@ import News from "@/app/news/page";
 import NewsItem from "@/app/news/[slug]/page";
 import Rules from "@/app/rules/page";
 import Faq from "@/app/faq/page";
+import MapPage from "@/app/map/page";
+import AimPage from "@/app/aim/page";
 import NotFound from "@/app/not-found";
 import { currentPath } from "./router";
 
 const routes: Record<string, () => Promise<React.ReactNode>> = {
-  "/": Home, "/servers/": Servers, "/news/": News, "/rules/": Rules, "/faq/": Faq,
+  "/": Home, "/servers/": Servers, "/news/": News, "/rules/": Rules, "/faq/": Faq, "/map/": MapPage, "/aim/": async () => <AimPage />,
 };
 
 async function resolve(path: string): Promise<React.ReactNode> {
