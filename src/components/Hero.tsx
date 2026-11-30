@@ -69,7 +69,7 @@ export function Hero({ site }: { site: Site }) {
         </defs>
         <g style={par(4)}>
           {lines.map((d, i) => (
-            <path key={i} d={d} fill="none" stroke={i === 6 ? "#ff5a1f" : "#b4c3d0"} strokeOpacity={i === 6 ? 0.45 : 0.07} strokeWidth="1"
+            <path key={i} d={d} fill="none" stroke={i === 6 ? "#e5202b" : "#b4c3d0"} strokeOpacity={i === 6 ? 0.45 : 0.07} strokeWidth="1"
               strokeDasharray={i === 6 ? "6 6" : undefined} />
           ))}
         </g>
@@ -83,7 +83,7 @@ export function Hero({ site }: { site: Site }) {
         {/* вышка-ретранслятор */}
         <g style={par(14)} stroke="#06080b" strokeWidth="3" fill="none">
           <path d="M330 640 L352 430 L374 640 M338 570 H366 M344 500 H360 M335 610 L370 540 M369 610 L334 540" />
-          <circle cx="352" cy="426" r="4" fill="#ff5a1f" stroke="none" className="animate-pulse2" />
+          <circle cx="352" cy="426" r="4" fill="#e5202b" stroke="none" className="animate-pulse2" />
         </g>
       </svg>
       {/* дрейфующий туман */}
@@ -112,12 +112,20 @@ export function Hero({ site }: { site: Site }) {
       <div className="container relative flex flex-1 flex-col justify-center pb-10 pt-28">
         <div className="hud mb-8 flex animate-rise flex-wrap items-center gap-x-6 gap-y-2">
           <span className="flex items-center gap-2 text-signal-400"><span className="h-1.5 w-1.5 animate-pulse2 rounded-full bg-signal-400" />Сервера в сети</span>
-          <span>DayZ Standalone</span>
-          <span>СНГ / EU</span>
+          <span>Чернорусь · PvP</span>
+          <span>СНГ</span>
         </div>
-        <h1 className="animate-rise font-display font-black uppercase leading-[.82] tracking-tight [animation-delay:.1s]">
-          <span className="block bg-gradient-to-b from-ice-50 via-ice-100 to-ice-500 bg-clip-text text-[19vw] text-transparent md:text-[clamp(6rem,15vh,10rem)]">DAYZ</span>
-          <span className="-mt-1 block text-[19vw] text-flare-500 [text-shadow:0_0_80px_rgba(255,90,31,.35)] md:text-[clamp(6rem,15vh,10rem)]">HAM</span>
+        <h1 aria-label="DAYZHAM" className="font-display font-black uppercase leading-[.82] tracking-tight">
+          <span aria-hidden className="block text-[19vw] md:text-[clamp(6rem,15vh,10rem)]">
+            {"DAYZ".split("").map((c, i) => (
+              <span key={i} className="letter bg-gradient-to-b from-ice-50 via-ice-100 to-ice-500 bg-clip-text text-transparent" style={{ animationDelay: `${0.1 + i * 0.07}s` }}>{c}</span>
+            ))}
+          </span>
+          <span aria-hidden className="glow -mt-1 block text-[19vw] text-flare-500 md:text-[clamp(6rem,15vh,10rem)]">
+            {"HAM".split("").map((c, i) => (
+              <span key={i} className="letter" style={{ animationDelay: `${0.4 + i * 0.07}s` }}>{c}</span>
+            ))}
+          </span>
         </h1>
         <p className="mt-7 max-w-lg animate-rise text-balance text-xl font-medium text-ice-100 [animation-delay:.2s] md:text-2xl">{site.tagline}</p>
         <p className="mt-3 max-w-lg animate-rise text-ice-500 [animation-delay:.25s]">{site.description}</p>

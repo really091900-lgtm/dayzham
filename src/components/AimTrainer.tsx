@@ -18,7 +18,7 @@ const MODES: { id: Mode; title: string; text: string }[] = [
   { id: "react", title: "Реакция", text: "5 раундов. Жди зелёный экран и кликай. Клик раньше времени — фальстарт." },
 ];
 const RADIUS: Record<Size, number> = { s: 16, m: 24, l: 34 };
-const COLORS = ["#5ff0b0", "#ff5a1f", "#e6edf3", "#ffd84a"];
+const COLORS = ["#5ff0b0", "#e5202b", "#e6edf3", "#ffd84a"];
 const DEFAULTS: Settings = { size: "m", duration: 30, sound: true, cross: "cross", color: COLORS[0] };
 const KEY = "dayzham-aim";
 
@@ -176,10 +176,10 @@ export function AimTrainer() {
     };
     const drawTarget = (x: number, y: number, rad: number, hot = false) => {
       ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2);
-      ctx.fillStyle = hot ? "rgba(95,240,176,.18)" : "rgba(255,90,31,.14)"; ctx.fill();
-      ctx.lineWidth = 2.5; ctx.strokeStyle = hot ? "#5ff0b0" : "#ff5a1f"; ctx.stroke();
+      ctx.fillStyle = hot ? "rgba(95,240,176,.18)" : "rgba(229,32,43,.14)"; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = hot ? "#5ff0b0" : "#e5202b"; ctx.stroke();
       ctx.beginPath(); ctx.arc(x, y, rad * 0.58, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(230,237,243,.7)"; ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y, Math.max(3, rad * 0.16), 0, Math.PI * 2); ctx.fillStyle = hot ? "#5ff0b0" : "#ff5a1f"; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, Math.max(3, rad * 0.16), 0, Math.PI * 2); ctx.fillStyle = hot ? "#5ff0b0" : "#e5202b"; ctx.fill();
     };
     const drawGrid = (w: number, h: number) => {
       ctx.fillStyle = "#0b1016"; ctx.fillRect(0, 0, w, h);
@@ -238,7 +238,7 @@ export function AimTrainer() {
           ctx.strokeStyle = f.c; ctx.globalAlpha = 1 - k; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
         }
         if (phase === "countdown") {
-          ctx.fillStyle = "#ff5a1f"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#e5202b"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.font = `900 ${Math.min(140, w / 5)}px Unbounded, sans-serif`;
           ctx.fillText(String(count || ""), w / 2, h / 2);
         }
@@ -289,7 +289,7 @@ export function AimTrainer() {
         s.targets[i] = spawn(now);
         if (settings.sound) beep(1100 + Math.random() * 200);
       } else {
-        s.fx.push({ x: s.mx, y: s.my, t: now, c: "#ff5a1f" });
+        s.fx.push({ x: s.mx, y: s.my, t: now, c: "#e5202b" });
         if (settings.sound) beep(180, 0.05, 0.04);
       }
     } else if (mode === "react") {
@@ -329,7 +329,7 @@ export function AimTrainer() {
           ))}
         </Tabs.List>
 
-        <div ref={wrap} className="panel brackets relative aspect-[4/3] w-full overflow-hidden sm:aspect-video">
+        <div ref={wrap} className="panel relative aspect-[4/3] w-full overflow-hidden sm:aspect-video">
           <canvas ref={canvas} className="absolute inset-0 h-full w-full cursor-none touch-none"
             onPointerDown={onDown} onPointerMove={pos} onPointerLeave={() => { g.current.mx = -100; }} aria-label="Поле тренировки" />
 
@@ -392,7 +392,7 @@ export function AimTrainer() {
           <div className="grid grid-cols-3 gap-1">
             {(["s", "m", "l"] as Size[]).map((s) => (
               <button key={s} onClick={() => updateSettings({ size: s })} aria-pressed={settings.size === s}
-                className={clsx("h-10 font-display text-xs font-semibold uppercase", settings.size === s ? "bg-flare-500 text-night-950" : "bg-night-950 text-ice-300 ring-1 ring-inset ring-night-600 hover:text-ice-50")}>
+                className={clsx("h-10 rounded-lg font-display text-xs font-semibold uppercase", settings.size === s ? "bg-flare-500 text-white" : "bg-night-950 text-ice-300 ring-1 ring-inset ring-night-600 hover:text-ice-50")}>
                 {{ s: "Малая", m: "Средняя", l: "Большая" }[s]}
               </button>
             ))}
@@ -401,7 +401,7 @@ export function AimTrainer() {
           <div className="grid grid-cols-2 gap-1">
             {([30, 60] as const).map((d) => (
               <button key={d} onClick={() => updateSettings({ duration: d })} aria-pressed={settings.duration === d}
-                className={clsx("h-10 font-display text-xs font-semibold", settings.duration === d ? "bg-flare-500 text-night-950" : "bg-night-950 text-ice-300 ring-1 ring-inset ring-night-600 hover:text-ice-50")}>
+                className={clsx("h-10 rounded-lg font-display text-xs font-semibold", settings.duration === d ? "bg-flare-500 text-white" : "bg-night-950 text-ice-300 ring-1 ring-inset ring-night-600 hover:text-ice-50")}>
                 {d} сек
               </button>
             ))}
@@ -410,7 +410,7 @@ export function AimTrainer() {
           <div className="flex gap-1">
             {(["cross", "dot", "circle"] as Cross[]).map((c) => (
               <button key={c} onClick={() => updateSettings({ cross: c })} aria-pressed={settings.cross === c} aria-label={{ cross: "Крест", dot: "Точка", circle: "Круг" }[c]}
-                className={clsx("flex h-10 flex-1 items-center justify-center", settings.cross === c ? "bg-night-700 ring-1 ring-inset ring-flare-500" : "bg-night-950 ring-1 ring-inset ring-night-600")}>
+                className={clsx("flex h-10 flex-1 items-center justify-center rounded-lg", settings.cross === c ? "bg-night-700 ring-1 ring-inset ring-flare-500" : "bg-night-950 ring-1 ring-inset ring-night-600")}>
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke={settings.color} strokeWidth="2">
                   {c === "cross" && <path d="M2 12h6M16 12h6M12 2v6M12 16v6" />}
                   {c === "circle" && <circle cx="12" cy="12" r="8" />}
@@ -422,7 +422,7 @@ export function AimTrainer() {
           <div className="mt-2 flex gap-1">
             {COLORS.map((c) => (
               <button key={c} onClick={() => updateSettings({ color: c })} aria-label={`Цвет прицела ${c}`} aria-pressed={settings.color === c}
-                className={clsx("h-10 flex-1 ring-inset", settings.color === c ? "ring-2 ring-ice-50" : "ring-1 ring-night-600")} style={{ background: c }} />
+                className={clsx("h-10 flex-1 rounded-lg ring-inset", settings.color === c ? "ring-2 ring-ice-50" : "ring-1 ring-night-600")} style={{ background: c }} />
             ))}
           </div>
           <label className="mt-5 flex cursor-pointer items-center justify-between">

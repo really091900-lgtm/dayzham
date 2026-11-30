@@ -29,7 +29,7 @@ export function PageHeader({ kicker, title, children }: { kicker: string; title:
     <section className="grid-bg relative overflow-hidden border-b border-night-700 pb-16 pt-36 md:pb-24 md:pt-44">
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1400 420" preserveAspectRatio="xMidYMid slice" aria-hidden>
         {lines.map((d, i) => (
-          <path key={i} d={d} fill="none" stroke={i === 5 ? "#ff5a1f" : "#b4c3d0"} strokeOpacity={i === 5 ? 0.5 : 0.09} strokeWidth="1" />
+          <path key={i} d={d} fill="none" stroke={i === 5 ? "#e5202b" : "#b4c3d0"} strokeOpacity={i === 5 ? 0.5 : 0.09} strokeWidth="1" />
         ))}
       </svg>
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night-950 to-transparent" />

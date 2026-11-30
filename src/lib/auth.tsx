@@ -1,16 +1,16 @@
 "use client";
 /**
- * Авторизация через внешний API (например, Cloudflare Worker со Steam OpenID).
+ * Авторизация через внешний API (например, Cloudflare Worker с Discord OAuth2).
  * Контракт API:
- *   GET  {AUTH}/login?redirect=<url>  → редирект в Steam и обратно, ставит httpOnly cookie
- *   GET  {AUTH}/me                    → 200 { steamId, name, avatar } | 401
+ *   GET  {AUTH}/login?redirect=<url>  → редирект в Discord и обратно, ставит httpOnly cookie
+ *   GET  {AUTH}/me                    → 200 { id, name, avatar } | 401
  *   POST {AUTH}/logout                → сбрасывает cookie
  * Cookie должна быть SameSite=None; Secure, а API — отдавать CORS с credentials.
  */
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { config } from "./config";
 
-export type User = { steamId: string; name: string; avatar?: string };
+export type User = { id: string; name: string; avatar?: string };
 type AuthState = {
   user: User | null;
   loading: boolean;

@@ -7,8 +7,8 @@ export const fmtDate = (d: string) => new Date(d).toLocaleDateString("ru-RU", { 
 
 export function NewsCard({ item, featured }: { item: NewsItem; featured?: boolean }) {
   return (
-    <Link href={`/news/${item.slug}/`} className={clsx("panel group relative flex flex-col justify-between overflow-hidden p-7 transition-colors hover:border-flare-500/60", featured && "md:row-span-2 md:p-10")}>
-      {featured && <div className="absolute inset-0 -z-0 bg-[radial-gradient(ellipse_at_100%_0%,rgba(255,90,31,.18),transparent_60%)]" />}
+    <Link href={`/news/${item.slug}/`} className={clsx("panel card-fx group relative flex h-full flex-col justify-between overflow-hidden p-7", featured && "md:p-10")}>
+      {featured && <div className="absolute inset-0 -z-0 bg-[radial-gradient(ellipse_at_100%_0%,rgba(229,32,43,.18),transparent_60%)]" />}
       <div className="relative">
         <div className="hud flex items-center gap-4">
           <span className="text-flare-400">{item.tag}</span>

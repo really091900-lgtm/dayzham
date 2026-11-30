@@ -16,20 +16,20 @@ function UserMenu({ full }: { full?: boolean }) {
   if (loading) return <div className="h-11 w-11 animate-pulse bg-night-700" />;
   if (!user)
     return (
-      <button onClick={login} className={clsx("flex h-11 items-center justify-center gap-2 text-ice-300 ring-1 ring-inset ring-ice-100/15 transition-colors hover:text-flare-400 hover:ring-flare-500", full ? "w-full px-4" : "w-11")} aria-label="Войти через Steam" title="Войти через Steam">
-        <Icon name="user" className="h-[18px] w-[18px]" />
-        {full && <span className="font-display text-xs uppercase tracking-wider">Войти через Steam</span>}
+      <button onClick={login} className={clsx("flex h-11 items-center justify-center gap-2 text-ice-300 rounded-xl ring-1 ring-inset ring-ice-100/15 transition-colors hover:text-flare-400 hover:ring-flare-500", full ? "w-full px-4" : "w-11")} aria-label="Войти через Discord" title="Войти через Discord">
+        <Icon name="discord" className="h-[18px] w-[18px]" />
+        {full && <span className="font-display text-xs uppercase tracking-wider">Войти через Discord</span>}
       </button>
     );
   return (
     <Dropdown.Root>
-      <Dropdown.Trigger className="flex h-11 items-center gap-2 px-2 ring-1 ring-inset ring-ice-100/15 hover:ring-flare-500 focus:outline-none">
+      <Dropdown.Trigger className="flex h-11 items-center gap-2 px-2 rounded-xl ring-1 ring-inset ring-ice-100/15 hover:ring-flare-500 focus:outline-none">
         {user.avatar ? <img src={user.avatar} alt="" className="h-7 w-7" /> : <Icon name="user" />}
         <span className="max-w-[110px] truncate text-sm">{user.name}</span>
       </Dropdown.Trigger>
       <Dropdown.Portal>
         <Dropdown.Content align="end" sideOffset={8} className="panel z-50 min-w-[220px] p-1 text-sm shadow-2xl">
-          <Dropdown.Label className="hud px-3 py-2">Steam ID {user.steamId}</Dropdown.Label>
+          <Dropdown.Label className="hud px-3 py-2">Discord ID {user.id}</Dropdown.Label>
           <Dropdown.Separator className="my-1 h-px bg-night-600" />
           <Dropdown.Item onSelect={logout} className="cursor-pointer px-3 py-2 text-flare-400 outline-none data-[highlighted]:bg-night-700">
             Выйти
@@ -74,7 +74,7 @@ export function Header() {
         </div>
 
         <Dialog.Root open={open} onOpenChange={setOpen}>
-          <Dialog.Trigger className="flex h-11 w-11 items-center justify-center text-ice-100 ring-1 ring-inset ring-ice-100/15 xl:hidden" aria-label="Открыть меню">
+          <Dialog.Trigger className="flex h-11 w-11 items-center justify-center text-ice-100 rounded-xl ring-1 ring-inset ring-ice-100/15 xl:hidden" aria-label="Открыть меню">
             <Icon name="menu" className="h-5 w-5" />
           </Dialog.Trigger>
           <Dialog.Portal>
@@ -82,7 +82,7 @@ export function Header() {
             <Dialog.Content className="grid-bg fixed inset-0 z-50 flex flex-col bg-night-950 p-6">
               <div className="flex items-center justify-between">
                 <Logo />
-                <Dialog.Close className="flex h-11 w-11 items-center justify-center ring-1 ring-inset ring-ice-100/15" aria-label="Закрыть"><Icon name="x" /></Dialog.Close>
+                <Dialog.Close className="flex h-11 w-11 items-center justify-center rounded-xl ring-1 ring-inset ring-ice-100/15" aria-label="Закрыть"><Icon name="x" /></Dialog.Close>
               </div>
               <Dialog.Title className="sr-only">Меню</Dialog.Title>
               <Dialog.Description className="sr-only">Навигация по сайту</Dialog.Description>
