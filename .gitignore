@@ -4,3 +4,4 @@ out
 .env
 .env.local
 preview/dist
+.wrangler

@@ -1,0 +1,11 @@
+// Cloudflare Workers: раздаём готовый статический сайт из папки out (её создаёт `npm run build`).
+// Деплой: `npx wrangler deploy` (в Cloudflare это Deploy command по умолчанию).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dayzham",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
