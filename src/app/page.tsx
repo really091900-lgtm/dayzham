@@ -112,9 +112,9 @@ export default async function Home() {
         <section className="container pt-28">
           <Reveal><SectionTitle kicker="Сводки" title="Новости с фронта"
             aside={<LinkButton href="/news/" variant="ghost" className="px-0">Все новости <Icon name="arrow" className="h-4 w-4" /></LinkButton>} /></Reveal>
-          <div className="grid gap-4 md:grid-cols-2 md:grid-rows-2">
+          <div className={clsx("grid gap-4", news.length > 1 && "md:grid-cols-2 md:grid-rows-2")}>
             {news.slice(0, 3).map((n, i) => (
-              <Reveal key={n.slug} delay={i * 120} className={clsx(i === 0 && "md:row-span-2")}>
+              <Reveal key={n.slug} delay={i * 120} className={clsx(i === 0 && news.length > 1 && "md:row-span-2")}>
                 <NewsCard item={n} featured={i === 0} />
               </Reveal>
             ))}

@@ -1,5 +1,4 @@
 "use client";
-import * as Tabs from "@radix-ui/react-tabs";
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import clsx from "clsx";
@@ -10,12 +9,6 @@ import { Reveal } from "./Reveal";
 import { config } from "@/lib/config";
 import { createCheckout, paymentsEnabled } from "@/lib/payments";
 import type { DonatePackage } from "@/lib/types";
-
-const CATS = [
-  { id: "privileges", label: "Привилегии" },
-  { id: "currency", label: "Валюта" },
-  { id: "kits", label: "Наборы и прочее" },
-] as const;
 
 export const rub = (n: number) => new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 }).format(n);
 const NICK = /^[\p{L}\p{N}_\-. ]{2,32}$/u;
@@ -109,37 +102,25 @@ export function Donate({ packages }: { packages: DonatePackage[] }) {
   const [sel, setSel] = useState<DonatePackage | null>(null);
   return (
     <>
-      <Tabs.Root defaultValue="privileges">
-        <Tabs.List className="mb-10 inline-flex flex-wrap gap-1 rounded-2xl bg-night-900 p-1.5 ring-1 ring-night-600" aria-label="Категории">
-          {CATS.map((c) => (
-            <Tabs.Trigger key={c.id} value={c.id}
-              className="rounded-xl px-5 py-3 font-display text-xs font-semibold uppercase tracking-wider text-ice-500 transition-all hover:text-ice-100 data-[state=active]:bg-flare-500 data-[state=active]:text-white data-[state=active]:shadow-[0_0_30px_-8px_rgba(229,32,43,.9)]">
-              {c.label}
-            </Tabs.Trigger>
-          ))}
-        </Tabs.List>
-        {CATS.map((c) => (
-          <Tabs.Content key={c.id} value={c.id} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {packages.filter((p) => p.category === c.id).map((p, i) => (
-              <Reveal key={p.id} delay={i * 100}>
-                <article className={clsx("panel card-fx group relative flex h-full flex-col overflow-hidden p-7", p.featured && "ring-1 ring-flare-500/60")}>
-                  {p.featured && <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-flare-500/20 blur-3xl" />}
-                  <div className="relative flex items-center justify-between">
-                    <span className="hud">{p.period}</span>
-                    {p.featured && <span className="rounded-full bg-flare-500 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-wider text-white">Хит</span>}
-                  </div>
-                  <h3 className="relative mt-4 font-display text-2xl font-black uppercase text-ice-50">{p.name}</h3>
-                  <p className="relative mt-4 font-display text-4xl font-black text-ice-50">{rub(p.price)}</p>
-                  <ul className="relative mb-8 mt-6 flex-1 space-y-2.5 text-sm text-ice-300">
-                    {p.perks.map((perk) => <li key={perk} className="flex gap-2.5"><Icon name="check" className="h-4 w-4 shrink-0 text-signal-400" />{perk}</li>)}
-                  </ul>
-                  <Button variant={p.featured ? "primary" : "outline"} onClick={() => setSel(p)} className="relative w-full">Купить</Button>
-                </article>
-              </Reveal>
-            ))}
-          </Tabs.Content>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {packages.map((p, i) => (
+          <Reveal key={p.id} delay={i * 100}>
+            <article className={clsx("panel card-fx group relative flex h-full flex-col overflow-hidden p-7", p.featured && "ring-1 ring-flare-500/60")}>
+              {p.featured && <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-flare-500/20 blur-3xl" />}
+              <div className="relative flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-flare-500/10 text-flare-500 ring-1 ring-inset ring-flare-500/30 transition-all duration-500 group-hover:rotate-[-8deg] group-hover:bg-flare-500 group-hover:text-white"><Icon name="coins" className="h-5 w-5" /></span>
+                {p.featured && <span className="rounded-full bg-flare-500 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-wider text-white">Выгодно</span>}
+              </div>
+              <h3 className="relative mt-6 font-display text-2xl font-black uppercase text-ice-50">{p.name}</h3>
+              <p className="relative mt-4 font-display text-4xl font-black text-ice-50">{rub(p.price)}</p>
+              <ul className="relative mb-8 mt-6 flex-1 space-y-2.5 text-sm text-ice-300">
+                {p.perks.map((perk) => <li key={perk} className="flex gap-2.5"><Icon name="check" className="h-4 w-4 shrink-0 text-signal-400" />{perk}</li>)}
+              </ul>
+              <Button variant={p.featured ? "primary" : "outline"} onClick={() => setSel(p)} className="relative w-full">Купить</Button>
+            </article>
+          </Reveal>
         ))}
-      </Tabs.Root>
+      </div>
       <Checkout pkg={sel} onClose={() => setSel(null)} />
     </>
   );

@@ -13,8 +13,7 @@ const BASE = "https://dayz.xam.nu/chernarusplus";
 const IS_PREVIEW = process.env.NEXT_PUBLIC_PREVIEW === "1";
 const TYPES: Record<ServerPoint["type"], { label: string; color: string }> = {
   trader: { label: "Трейдер", color: "#22d68f" },
-  safezone: { label: "Сейф-зона", color: "#5ff0b0" },
-  event: { label: "Ивент", color: "#e5202b" },
+  blackmarket: { label: "Чёрный рынок", color: "#e5202b" },
 };
 const urlFor = (p?: ServerPoint) => (p ? `${BASE}#location=${p.x};${p.z};5` : BASE);
 
