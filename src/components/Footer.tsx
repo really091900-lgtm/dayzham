@@ -7,7 +7,7 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="relative mt-32 overflow-hidden border-t border-night-700 bg-night-900">
-      <div className="container grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="container grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm text-ice-500">Сервера DayZ, где каждая ночь может стать последней. Честные правила, живое сообщество.</p>
@@ -24,8 +24,12 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="hud mb-4">Связь</p>
-          <p className="text-sm text-ice-300">Поддержка и жалобы — через тикеты в Discord.</p>
+          <p className="hud mb-4">Документы</p>
+          <ul className="space-y-2.5 text-sm">
+            <li><Link href="/donate-info/" className="text-ice-300 hover:text-flare-400">О донате и услугах</Link></li>
+            <li><Link href="/terms/" className="text-ice-300 hover:text-flare-400">Пользовательское соглашение</Link></li>
+            <li><Link href="/privacy/" className="text-ice-300 hover:text-flare-400">Политика конфиденциальности</Link></li>
+          </ul>
           <p className="mt-6 text-xs leading-relaxed text-ice-700">DAYZHAM не связан с Bohemia Interactive. DayZ® — товарный знак Bohemia Interactive a.s.</p>
         </div>
       </div>

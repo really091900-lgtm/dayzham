@@ -16,7 +16,9 @@ import newsLocal from "../../content/news.json";
 import rulesLocal from "../../content/rules.json";
 import faqLocal from "../../content/faq.json";
 import pointsLocal from "../../content/server-points.json";
-import type { ServerPoint, FaqItem, NewsItem, RuleSection, Server, Site } from "./types";
+import donateLocal from "../../content/donate.json";
+import legalLocal from "../../content/legal.json";
+import type { DonatePackage, LegalDoc, ServerPoint, FaqItem, NewsItem, RuleSection, Server, Site } from "./types";
 
 const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL;
 const CMS_TOKEN = process.env.CMS_TOKEN;
@@ -47,4 +49,12 @@ export async function getNews() {
 }
 export async function getNewsItem(slug: string) {
   return (await getNews()).find((n) => n.slug === slug);
+}
+export const getDonate = () => fromCms<DonatePackage[]>("donate-packages", donateLocal as DonatePackage[]);
+/** Юридический документ с подставленными реквизитами из site.json → legal */
+export async function getLegal(kind: "privacy" | "terms"): Promise<LegalDoc & { updated: string }> {
+  const [site, docs] = await Promise.all([getSite(), fromCms<Record<string, LegalDoc>>("legal", legalLocal as Record<string, LegalDoc>)]);
+  const fill = (t: string) => t.replace(/\{\{(\w+)\}\}/g, (_, k) => (site.legal as Record<string, string>)[k] ?? "");
+  const d = docs[kind];
+  return { title: d.title, intro: fill(d.intro), sections: d.sections.map((s) => ({ h: s.h, p: s.p.map(fill) })), updated: site.legal.updated };
 }

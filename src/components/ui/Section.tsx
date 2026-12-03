@@ -35,7 +35,7 @@ export function PageHeader({ kicker, title, children }: { kicker: string; title:
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night-950 to-transparent" />
       <div className="container relative">
         <Kicker>{kicker}</Kicker>
-        <h1 className="animate-rise font-display text-5xl font-black uppercase leading-none text-ice-50 md:text-8xl">{title}</h1>
+        <h1 className={`animate-rise text-balance font-display font-black uppercase leading-[.95] text-ice-50 hyphens-auto [overflow-wrap:anywhere] ${title.length > 12 ? "text-[clamp(2rem,6vw,4.5rem)]" : "text-5xl md:text-8xl"}`}>{title}</h1>
         {children && <p className="mt-6 max-w-xl text-lg text-ice-300">{children}</p>}
       </div>
     </section>
