@@ -18,12 +18,8 @@ export type Server = {
   battlemetricsId?: string;
   maxPlayers: number;
 };
-export type NewsItem = { slug: string; title: string; date: string; tag: string; excerpt: string; body: string };
+export type NewsItem = { slug: string; title: string; date: string; tag: string; excerpt: string; body: string; images?: string[] };
 export type RuleSection = { section: string; items: string[] };
 export type FaqItem = { q: string; a: string };
 export type ServerPoint = { id: string; name: string; type: "trader" | "blackmarket"; x: number; z: number; note: string };
-export type DonatePackage = {
-  id: string; name: string; price: number; period: string;
-  category: "privileges" | "currency" | "kits"; featured?: boolean; perks: string[];
-};
 export type LegalDoc = { title: string; intro: string; sections: { h: string; p: string[] }[] };

@@ -1,6 +1,6 @@
 import { build } from "esbuild";
 import { execSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
 import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "preview/dist");
@@ -16,10 +16,11 @@ const r = await build({
   define: {
     "process.env.NODE_ENV": '"production"',
     "process.env.NEXT_PUBLIC_CMS_URL": '""', "process.env.CMS_TOKEN": '""',
-    "process.env.NEXT_PUBLIC_AUTH_API_URL": '""', "process.env.NEXT_PUBLIC_PAYMENTS_API_URL": '""',
-    "process.env.NEXT_PUBLIC_DISCORD_URL": '"https://discord.gg/"',
+    "process.env.NEXT_PUBLIC_AUTH_API_URL": '""',
+    "process.env.NEXT_PUBLIC_DISCORD_URL": '"https://discord.gg/7sAgTFTTa"',
     "process.env.NEXT_PUBLIC_LAUNCHER_URL": "\"\"",
     "process.env.NEXT_PUBLIC_PREVIEW": "\"1\"",
+    "process.env.NEXT_PUBLIC_BASE_PATH": "\".\"",
   },
   loader: { ".json": "json" },
 });
@@ -32,4 +33,5 @@ const html = `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta n
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`;
 writeFileSync(path.join(dist, "index.html"), html);
+cpSync(path.join(root, "public/news"), path.join(dist, "news"), { recursive: true });
 console.log("preview:", (html.length / 1024).toFixed(0), "KB");

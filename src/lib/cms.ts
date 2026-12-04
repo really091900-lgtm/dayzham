@@ -13,12 +13,10 @@
 import siteLocal from "../../content/site.json";
 import serversLocal from "../../content/servers.json";
 import newsLocal from "../../content/news.json";
-import rulesLocal from "../../content/rules.json";
 import faqLocal from "../../content/faq.json";
 import pointsLocal from "../../content/server-points.json";
-import donateLocal from "../../content/donate.json";
 import legalLocal from "../../content/legal.json";
-import type { DonatePackage, LegalDoc, ServerPoint, FaqItem, NewsItem, RuleSection, Server, Site } from "./types";
+import type { LegalDoc, ServerPoint, FaqItem, NewsItem, Server, Site } from "./types";
 
 const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL;
 const CMS_TOKEN = process.env.CMS_TOKEN;
@@ -40,7 +38,6 @@ async function fromCms<T>(collection: string, fallback: T): Promise<T> {
 
 export const getSite = () => fromCms<Site>("site", siteLocal as Site);
 export const getServers = () => fromCms<Server[]>("servers", serversLocal as Server[]);
-export const getRules = () => fromCms<RuleSection[]>("rules", rulesLocal as RuleSection[]);
 export const getServerPoints = () => fromCms<ServerPoint[]>("server-points", pointsLocal as ServerPoint[]);
 export const getFaq = () => fromCms<FaqItem[]>("faq", faqLocal as FaqItem[]);
 export async function getNews() {
@@ -50,7 +47,6 @@ export async function getNews() {
 export async function getNewsItem(slug: string) {
   return (await getNews()).find((n) => n.slug === slug);
 }
-export const getDonate = () => fromCms<DonatePackage[]>("donate-packages", donateLocal as DonatePackage[]);
 /** Юридический документ с подставленными реквизитами из site.json → legal */
 export async function getLegal(kind: "privacy" | "terms"): Promise<LegalDoc & { updated: string }> {
   const [site, docs] = await Promise.all([getSite(), fromCms<Record<string, LegalDoc>>("legal", legalLocal as Record<string, LegalDoc>)]);

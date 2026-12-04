@@ -27,7 +27,6 @@ export function LegalPage({ doc, kicker }: { doc: LegalDoc & { updated: string }
           <div className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-night-700 pt-6">
             <Link href="/privacy/" className="hud hover:text-ice-50">Политика конфиденциальности</Link>
             <Link href="/terms/" className="hud hover:text-ice-50">Пользовательское соглашение</Link>
-            <Link href="/donate-info/" className="hud hover:text-ice-50">О донате</Link>
           </div>
         </article>
       </section>

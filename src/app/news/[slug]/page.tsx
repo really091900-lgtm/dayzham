@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getNews, getNewsItem } from "@/lib/cms";
 import { fmtDate } from "@/components/NewsCard";
 import { Icon } from "@/components/Icon";
+import { Gallery } from "@/components/Gallery";
 
 export const dynamicParams = false;
 
@@ -33,6 +34,7 @@ export default async function NewsItemPage({ params }: Props) {
         </div>
         <h1 className="mt-5 text-balance font-display text-4xl font-black uppercase leading-[1.05] text-ice-50 md:text-6xl">{item.title}</h1>
         <p className="mt-6 border-l-2 border-flare-500 pl-5 text-xl text-ice-300">{item.excerpt}</p>
+        {item.images && item.images.length > 0 && <div className="mt-10"><Gallery images={item.images} title={item.title} /></div>}
         <div className="mt-10 space-y-5 text-lg leading-relaxed text-ice-300">
           {item.body.split("\n\n").map((p, i) => (
             <p key={i} className="whitespace-pre-line">{p}</p>

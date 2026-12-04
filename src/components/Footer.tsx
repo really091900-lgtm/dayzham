@@ -26,7 +26,6 @@ export function Footer() {
         <div>
           <p className="hud mb-4">Документы</p>
           <ul className="space-y-2.5 text-sm">
-            <li><Link href="/donate-info/" className="text-ice-300 hover:text-flare-400">О донате и услугах</Link></li>
             <li><Link href="/terms/" className="text-ice-300 hover:text-flare-400">Пользовательское соглашение</Link></li>
             <li><Link href="/privacy/" className="text-ice-300 hover:text-flare-400">Политика конфиденциальности</Link></li>
           </ul>
