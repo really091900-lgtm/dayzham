@@ -2,43 +2,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
-import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { LinkButton } from "./ui/Button";
-import { useAuth } from "@/lib/auth";
+import { config } from "@/lib/config";
 import { nav } from "@/lib/nav";
-
-function UserMenu({ full }: { full?: boolean }) {
-  const { user, loading, login, logout } = useAuth();
-  if (loading) return <div className="h-11 w-11 animate-pulse bg-night-700" />;
-  if (!user)
-    return (
-      <button onClick={login} className={clsx("flex h-11 items-center justify-center gap-2 text-ice-300 rounded-xl ring-1 ring-inset ring-ice-100/15 transition-colors hover:text-flare-400 hover:ring-flare-500", full ? "w-full px-4" : "w-11")} aria-label="Войти через Discord" title="Войти через Discord">
-        <Icon name="discord" className="h-[18px] w-[18px]" />
-        {full && <span className="font-display text-xs uppercase tracking-wider">Войти через Discord</span>}
-      </button>
-    );
-  return (
-    <Dropdown.Root>
-      <Dropdown.Trigger className="flex h-11 items-center gap-2 px-2 rounded-xl ring-1 ring-inset ring-ice-100/15 hover:ring-flare-500 focus:outline-none">
-        {user.avatar ? <img src={user.avatar} alt="" className="h-7 w-7" /> : <Icon name="user" />}
-        <span className="max-w-[110px] truncate text-sm">{user.name}</span>
-      </Dropdown.Trigger>
-      <Dropdown.Portal>
-        <Dropdown.Content align="end" sideOffset={8} className="panel z-50 min-w-[220px] p-1 text-sm shadow-2xl">
-          <Dropdown.Label className="hud px-3 py-2">Discord ID {user.id}</Dropdown.Label>
-          <Dropdown.Separator className="my-1 h-px bg-night-600" />
-          <Dropdown.Item onSelect={logout} className="cursor-pointer px-3 py-2 text-flare-400 outline-none data-[highlighted]:bg-night-700">
-            Выйти
-          </Dropdown.Item>
-        </Dropdown.Content>
-      </Dropdown.Portal>
-    </Dropdown.Root>
-  );
-}
 
 export function Header() {
   const pathname = usePathname();
@@ -69,7 +39,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 xl:flex">
-          <UserMenu />
+          <LinkButton href={config.discordUrl} external variant="outline" className="py-3"><Icon name="discord" className="h-4 w-4" /> Discord</LinkButton>
           <LinkButton href="/servers/" className="py-3">Играть</LinkButton>
         </div>
 
@@ -94,7 +64,7 @@ export function Header() {
                 ))}
               </nav>
               <div className="mt-auto grid gap-3">
-                <UserMenu full />
+                <LinkButton href={config.discordUrl} external variant="outline"><Icon name="discord" className="h-4 w-4" /> Discord</LinkButton>
                 <LinkButton href="/servers/">Играть</LinkButton>
               </div>
             </Dialog.Content>

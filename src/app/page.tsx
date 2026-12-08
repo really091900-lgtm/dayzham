@@ -10,6 +10,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { Kicker, SectionTitle } from "@/components/ui/Section";
 import { ServerList } from "@/components/ServerList";
 import { NewsCard } from "@/components/NewsCard";
+import { DiscordCard } from "@/components/DiscordCard";
 
 const joinSteps = [
   { t: "Скачай лаунчер", d: "Лаунчер DAYZHAM — по кнопке ниже или в нашем Discord." },
@@ -18,6 +19,7 @@ const joinSteps = [
 ];
 
 const tools = [
+  { href: "/autopark/", k: "Транспорт", t: "Автопарк", d: "13 тюнингованных машин: внедорожники для рейдов и спорткары для погонь.", icon: "zap" },
   { href: "/map/", k: "Разведка", t: "Интерактивная карта", d: "Настоящая карта Черноруси: спутник и топо, лут по зданиям, военка, транспорт. Плюс точки нашего сервера.", icon: "pin" },
   { href: "/aim/", k: "Полигон", t: "Aim-тренировка", d: "Флик, трекинг и тест реакции. Разомни руку и побей свой рекорд.", icon: "crosshair" },
 ];
@@ -26,7 +28,7 @@ export default async function Home() {
   const [site, servers, news] = await Promise.all([getSite(), getServers(), getNews()]);
   return (
     <>
-      <Hero site={site} />
+      <Hero site={site} servers={servers} />
       <Ticker items={site.ticker} />
 
       {/* О ПРОЕКТЕ */}
@@ -83,12 +85,13 @@ export default async function Home() {
         <Reveal><SectionTitle kicker="Мониторинг" title="Наш сервер"
           aside={<LinkButton href="/servers/" variant="ghost" className="px-0">Подробнее <Icon name="arrow" className="h-4 w-4" /></LinkButton>} /></Reveal>
         <Reveal delay={100}><ServerList servers={servers} /></Reveal>
+        <Reveal delay={150} className="mt-4"><DiscordCard /></Reveal>
       </section>
 
       {/* ИНСТРУМЕНТЫ */}
       <section className="container pt-28">
         <Reveal><SectionTitle kicker="Арсенал выжившего" title="Подготовься к вылазке" /></Reveal>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-3">
           {tools.map((c, i) => (
             <Reveal key={c.href} delay={i * 150}>
               <Link href={c.href} className="panel card-fx group relative block h-full overflow-hidden p-8 md:p-10">
@@ -133,7 +136,7 @@ export default async function Home() {
                 <h2 className="font-display text-4xl font-black uppercase leading-none text-ice-50 md:text-6xl">Твоя первая ночь</h2>
                 <p className="mt-5 max-w-md text-ice-300">Возьми фонарик и не доверяй никому. Остальное узнаешь на месте.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <LinkButton href={config.launcherUrl} external>Скачать лаунчер</LinkButton>
+                  <LinkButton href={config.launcherUrl} external>{config.hasLauncher ? "Скачать лаунчер" : "Лаунчер в Discord"}</LinkButton>
                   <LinkButton href={config.discordUrl} external variant="outline"><Icon name="discord" className="h-4 w-4" /> Discord</LinkButton>
                 </div>
               </div>

@@ -95,7 +95,7 @@ export function ServerList({ servers }: { servers: Server[] }) {
               <div className="mt-8 max-w-xl"><Meter players={st?.known ? st.players : null} max={st?.maxPlayers ?? s.maxPlayers} /></div>
               <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-[1fr_auto]">
                 <CopyIp value={`${s.ip}:${s.port}`} big />
-                <LinkButton href={config.launcherUrl} external className="py-4">Скачать лаунчер</LinkButton>
+                <LinkButton href={config.launcherUrl} external className="py-4">{config.hasLauncher ? "Скачать лаунчер" : "Лаунчер в Discord"}</LinkButton>
               </div>
             </div>
             <div className="hidden lg:block"><Radar online={st?.known ? st.online : null} size="h-64 w-64" /></div>

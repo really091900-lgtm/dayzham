@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Logo />
-          <p className="mt-5 max-w-xs text-sm text-ice-500">Сервера DayZ, где каждая ночь может стать последней. Честные правила, живое сообщество.</p>
+          <p className="mt-5 max-w-xs text-sm text-ice-500">Сервер DayZ на Черноруси, где каждая ночь может стать последней. Честные правила, живое сообщество.</p>
           <a href={config.discordUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm text-ice-300 hover:text-flare-400">
             <Icon name="discord" /> Discord сообщества
           </a>

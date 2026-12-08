@@ -4,7 +4,8 @@ import { contours, ridge, rng } from "@/lib/scene";
 import { config } from "@/lib/config";
 import { Icon } from "./Icon";
 import { LinkButton } from "./ui/Button";
-import type { Site } from "@/lib/types";
+import type { Server, Site } from "@/lib/types";
+import { useServerStatus } from "@/lib/status";
 
 const W = 1600, H = 900;
 const far = ridge(W, H, 560, 140, 7, 60);
@@ -26,7 +27,18 @@ function Clock() {
   return <span className="tabular-nums text-ice-100">{t}</span>;
 }
 
-export function Hero({ site }: { site: Site }) {
+/** Настоящий статус сервера: зелёный — только если он реально в сети */
+function ServerBadge({ servers }: { servers: Server[] }) {
+  const all = useServerStatus(servers);
+  const st = servers[0] ? all[servers[0].id] : undefined;
+  if (st?.known && st.online)
+    return <span className="flex items-center gap-2 text-signal-400"><span className="h-1.5 w-1.5 animate-pulse2 rounded-full bg-signal-400" />В сети · {st.players}/{st.maxPlayers}</span>;
+  if (st?.known)
+    return <span className="flex items-center gap-2 text-flare-400"><span className="h-1.5 w-1.5 rounded-full bg-flare-500" />Сервер недоступен</span>;
+  return <span className="flex items-center gap-2 text-flare-400"><span className="h-1.5 w-1.5 animate-pulse2 rounded-full bg-flare-500" />Новый сервер</span>;
+}
+
+export function Hero({ site, servers }: { site: Site; servers: Server[] }) {
   const ref = useRef<HTMLElement>(null);
   const reticle = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -111,7 +123,7 @@ export function Hero({ site }: { site: Site }) {
       {/* HUD */}
       <div className="container relative flex flex-1 flex-col justify-center pb-10 pt-28">
         <div className="hud mb-8 flex animate-rise flex-wrap items-center gap-x-6 gap-y-2">
-          <span className="flex items-center gap-2 text-signal-400"><span className="h-1.5 w-1.5 animate-pulse2 rounded-full bg-signal-400" />Сервера в сети</span>
+          <ServerBadge servers={servers} />
           <span>Чернорусь · PvP</span>
           <span>СНГ</span>
         </div>

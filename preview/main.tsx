@@ -2,7 +2,6 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AuthProvider } from "@/lib/auth";
 import Home from "@/app/page";
 import Servers from "@/app/servers/page";
 import News from "@/app/news/page";
@@ -11,12 +10,13 @@ import Faq from "@/app/faq/page";
 import MapPage from "@/app/map/page";
 import AimPage from "@/app/aim/page";
 import PrivacyPage from "@/app/privacy/page";
+import AutoparkPage from "@/app/autopark/page";
 import TermsPage from "@/app/terms/page";
 import NotFound from "@/app/not-found";
 import { currentPath } from "./router";
 
 const routes: Record<string, () => Promise<React.ReactNode>> = {
-  "/": Home, "/servers/": Servers, "/news/": News, "/faq/": Faq, "/map/": MapPage, "/aim/": async () => <AimPage />, "/privacy/": PrivacyPage, "/terms/": TermsPage,
+  "/": Home, "/servers/": Servers, "/news/": News, "/faq/": Faq, "/map/": MapPage, "/aim/": async () => <AimPage />, "/privacy/": PrivacyPage, "/autopark/": AutoparkPage, "/terms/": TermsPage,
 };
 
 async function resolve(path: string): Promise<React.ReactNode> {
@@ -47,11 +47,11 @@ function App() {
     return () => window.removeEventListener("hashchange", go);
   }, []);
   return (
-    <AuthProvider>
+    <>
       <Header />
       <main>{page}</main>
       <Footer />
-    </AuthProvider>
+    </>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

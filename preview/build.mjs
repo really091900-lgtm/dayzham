@@ -34,4 +34,5 @@ const html = `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta n
 <style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`;
 writeFileSync(path.join(dist, "index.html"), html);
 cpSync(path.join(root, "public/news"), path.join(dist, "news"), { recursive: true });
+for (const f of ["logo.png", "favicon-32.png", "icon-192.png", "apple-touch-icon.png"]) cpSync(path.join(root, "public", f), path.join(dist, f));
 console.log("preview:", (html.length / 1024).toFixed(0), "KB");

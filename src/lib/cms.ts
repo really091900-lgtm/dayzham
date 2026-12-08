@@ -16,7 +16,8 @@ import newsLocal from "../../content/news.json";
 import faqLocal from "../../content/faq.json";
 import pointsLocal from "../../content/server-points.json";
 import legalLocal from "../../content/legal.json";
-import type { LegalDoc, ServerPoint, FaqItem, NewsItem, Server, Site } from "./types";
+import autoparkLocal from "../../content/autopark.json";
+import type { Autopark, LegalDoc, ServerPoint, FaqItem, NewsItem, Server, Site } from "./types";
 
 const CMS_URL = process.env.NEXT_PUBLIC_CMS_URL;
 const CMS_TOKEN = process.env.CMS_TOKEN;
@@ -54,3 +55,4 @@ export async function getLegal(kind: "privacy" | "terms"): Promise<LegalDoc & { 
   const d = docs[kind];
   return { title: d.title, intro: fill(d.intro), sections: d.sections.map((s) => ({ h: s.h, p: s.p.map(fill) })), updated: site.legal.updated };
 }
+export const getAutopark = () => fromCms<Autopark>("autopark", autoparkLocal as Autopark);

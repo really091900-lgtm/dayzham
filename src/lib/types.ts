@@ -23,3 +23,7 @@ export type RuleSection = { section: string; items: string[] };
 export type FaqItem = { q: string; a: string };
 export type ServerPoint = { id: string; name: string; type: "trader" | "blackmarket"; x: number; z: number; note: string };
 export type LegalDoc = { title: string; intro: string; sections: { h: string; p: string[] }[] };
+export type Autopark = {
+  intro: string; note: string;
+  categories: { id: string; title: string; count: number; image: string; text: string; tags: string[] }[];
+};
